@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
@@ -9,19 +10,35 @@ public class GlobalApiKeyOperationFilter : IOperationFilter
     {
         operation.Security ??= new List<OpenApiSecurityRequirement>();
 
-        operation.Security.Add(new OpenApiSecurityRequirement
+        var requireAuth = context.MethodInfo.DeclaringType!.GetCustomAttributes(true).OfType<AuthorizeAttribute>().Any() ||
+                          context.MethodInfo.GetCustomAttributes(true).OfType<AuthorizeAttribute>().Any();
+
+        var allowAnonymous = context.MethodInfo.GetCustomAttributes(true).OfType<AllowAnonymousAttribute>().Any();
+
+        var requirement = new OpenApiSecurityRequirement
         {
             {
                 new OpenApiSecurityScheme
                 {
-                    Reference = new OpenApiReference
-                    {
-                        Type = ReferenceType.SecurityScheme,
-                        Id = "ApiKey"
-                    }
+                    Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "ApiKey" }
                 },
                 Array.Empty<string>()
             }
-        });
+        };
+
+        if (requireAuth && !allowAnonymous)
+        {
+            requirement.Add(
+                new OpenApiSecurityScheme
+                {
+                    Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
+                },
+                Array.Empty<string>()
+            );
+        }
+
+        // Se agrega como un único requerimiento que agrupa ambas llaves de seguridad
+        // lo que fuerza un "AND" lógico en OpenAPI.
+        operation.Security.Add(requirement);
     }
 }

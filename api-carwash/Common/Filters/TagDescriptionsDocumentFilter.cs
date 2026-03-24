@@ -87,6 +87,18 @@ public class TagDescriptionsDocumentFilter : IDocumentFilter
 <p>📥 Recepción de eventos de AWOARA<br/>
 🛡️ Validación de firma de seguridad<br/>
 ⚙️ Procesamiento asíncrono de eventos</p>"
+            },
+            new()
+            {
+                Name = "Roles",
+                Description = @"
+<div style='background: linear-gradient(135deg, #FFB75E 0%, #ED8F03 100%); padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;'>
+    <h3 style='margin: 0; display: flex; align-items: center;'>🎭 Gestión de Roles</h3>
+</div>
+<p><strong>Administración de los diferentes roles del sistema.</strong></p>
+<p>📋 Listado de roles disponibles<br/>
+🏗️ Creación y asociación manual (IDs)<br/>
+📝 Edición y eliminación</p>"
             }
         };
     }

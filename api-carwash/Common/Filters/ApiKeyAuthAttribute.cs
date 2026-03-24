@@ -19,7 +19,7 @@ public class ApiKeyAuthAttribute : Attribute, IAsyncActionFilter
         var config = context.HttpContext.RequestServices.GetRequiredService<IConfiguration>();
         var apiKey = config["ApiKey"];
 
-        if (string.IsNullOrEmpty(apiKey) || !apiKey.Equals(extractedApiKey))
+        if (string.IsNullOrEmpty(apiKey) || !apiKey.Equals(extractedApiKey.ToString()))
         {
             context.Result = new UnauthorizedObjectResult(new { Error = "Invalid API Key." });
             return;
